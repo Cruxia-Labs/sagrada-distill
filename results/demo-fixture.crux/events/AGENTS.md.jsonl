@@ -1,0 +1,2 @@
+{"_meta": true, "title": "AGENTS.md", "category": "agent_rules", "events": 1, "fields_live": ["branch_naming", "changelog", "code_review", "docs_sync", "error_messages", "secrets_handling"], "norm_key": "repo"}
+{"title": "AGENTS.md", "idx": 1, "ts": "2026-01-19T12:00:00Z", "revid": "9cef629aaa9ea0ba72bd528dc55a3d58a3e02ff0", "field": "code_review", "old": "Request a review comment on every pull request before merging", "new": null}

@@ -1,0 +1,37 @@
+{
+ "counts": {
+  "catches": 5,
+  "dead": 4,
+  "events": 7,
+  "fields": 4,
+  "restorations": 0,
+  "segments": 11,
+  "streams": 2,
+  "zombies": 1
+ },
+ "determinism": {
+  "excludes": [
+   "mind/",
+   "report/"
+  ],
+  "note": "byte-identical per repo HEAD; created_at pinned to the HEAD commit date"
+ },
+ "files": {
+  "catches.json": "7d6ede87ec5b1e0c4fe9080b62e104b27948c134e9007ca42f3b2ebfd4c65c99",
+  "events/AGENTS.md.jsonl": "fa9320742f4703988b8553228e93d9b48af88203981d151e47479b0c09527c12",
+  "events/CLAUDE.md.jsonl": "e5f0847416429390dc37c3bd155afe6af80566a28c84463e46f045072d3faaa1",
+  "events/CORPUS_MANIFEST.json": "d05ebb03d0c68e5ce80d67a5d06c9522bb42ca704597ada766432c4f9f99e539",
+  "receipts/crux-transform-95f3bd90.er1.json": "86f36bbf74c69e008ce3ff53daf717459bf188d15b411c58e22b5b737c3cdd6b",
+  "timelines.json": "88e255e1cde2e692a7a9a3365353d6f86938fbc18a9f50e6b5c00fde09657dbd"
+ },
+ "kit_version": "sagrada-distill/d1",
+ "name": "demo-fixture",
+ "receipt": "receipts/crux-transform-95f3bd90.er1.json",
+ "schema": "crux/v0",
+ "source": {
+  "head": "95f3bd90cc5b68630765e81ca0333397a2510ee8",
+  "head_date": "2026-02-16T12:00:00Z",
+  "repo": "/private/var/folders/vg/k920kcln539_pp2hn4xpr31r0000gn/T/crux-demo-eo7dyfjx/fixture"
+ },
+ "state_root": "sha256:f9cb133b0311f32b925d94388f44ad8e2e3a74e2a8c0c702d9ecd63f4272b9a7"
+}

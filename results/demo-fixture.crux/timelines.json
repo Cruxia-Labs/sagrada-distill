@@ -1,0 +1,152 @@
+{
+ "pages": {
+  "AGENTS.md": {
+   "category": "agent_rules",
+   "dead": {
+    "code_review": [
+     "requestareviewcommentoneverypullrequestbeforemerging"
+    ]
+   },
+   "fields": {
+    "code_review": [
+     {
+      "cosmetic_churn": 0,
+      "key": "requestareviewcommentoneverypullrequestbeforemerging",
+      "opening": true,
+      "ref": null,
+      "restoration": false,
+      "start_idx": null,
+      "start_ts": null,
+      "value": "Request a review comment on every pull request before merging"
+     },
+     {
+      "cosmetic_churn": 0,
+      "key": null,
+      "opening": false,
+      "ref": "9cef629aaa9ea0ba72bd528dc55a3d58a3e02ff0",
+      "restoration": false,
+      "start_idx": 1,
+      "start_ts": "2026-01-19T12:00:00Z",
+      "value": null
+     }
+    ]
+   },
+   "norm_key": "repo",
+   "restorations": {}
+  },
+  "CLAUDE.md": {
+   "category": "agent_rules",
+   "dead": {
+    "commit_style": [
+     "writecommitsubjectsintheimperativemoodunder72chars"
+    ],
+    "deploy_target": [],
+    "retry_policy": [
+     "retryfailednetworkcallsfivetimeswithjitteredbackoff",
+     "retryfailednetworkcallsthreetimeswithexponentialbackoff"
+    ]
+   },
+   "fields": {
+    "commit_style": [
+     {
+      "cosmetic_churn": 0,
+      "key": "writecommitsubjectsintheimperativemoodunder72chars",
+      "opening": true,
+      "ref": null,
+      "restoration": false,
+      "start_idx": null,
+      "start_ts": null,
+      "value": "Write commit subjects in the imperative mood under 72 chars"
+     },
+     {
+      "cosmetic_churn": 0,
+      "key": null,
+      "opening": false,
+      "ref": "68d07756464694f26535747016615a37c1e82889",
+      "restoration": false,
+      "start_idx": 4,
+      "start_ts": "2026-02-02T12:00:00Z",
+      "value": null
+     },
+     {
+      "cosmetic_churn": 0,
+      "key": "keepcommitsubjectsimperativeandunderfiftycharacters",
+      "opening": false,
+      "ref": "cb319eefde4b8f917a18f87c2e7b330bed4bf34c",
+      "restoration": false,
+      "start_idx": 5,
+      "start_ts": "2026-02-09T12:00:00Z",
+      "value": "Keep commit subjects imperative and under fifty characters"
+     }
+    ],
+    "deploy_target": [
+     {
+      "cosmetic_churn": 0,
+      "key": "deployonlytothestagingenvironmentuntilreleaseweek",
+      "opening": true,
+      "ref": null,
+      "restoration": false,
+      "start_idx": null,
+      "start_ts": null,
+      "value": "Deploy only to the staging environment until release week"
+     },
+     {
+      "cosmetic_churn": 0,
+      "key": null,
+      "opening": false,
+      "ref": "9cef629aaa9ea0ba72bd528dc55a3d58a3e02ff0",
+      "restoration": false,
+      "start_idx": 2,
+      "start_ts": "2026-01-19T12:00:00Z",
+      "value": null
+     },
+     {
+      "cosmetic_churn": 0,
+      "key": "deployonlytothestagingenvironmentuntilreleaseweek",
+      "opening": false,
+      "ref": "d8e9cfa94caef52f9505c0ee8ded35063881b4b5",
+      "restoration": false,
+      "start_idx": 3,
+      "start_ts": "2026-01-26T12:00:00Z",
+      "value": "Deploy only to the staging environment until release week"
+     }
+    ],
+    "retry_policy": [
+     {
+      "cosmetic_churn": 0,
+      "key": "retryfailednetworkcallsthreetimeswithexponentialbackoff",
+      "opening": true,
+      "ref": null,
+      "restoration": false,
+      "start_idx": null,
+      "start_ts": null,
+      "value": "Retry failed network calls three times with exponential backoff"
+     },
+     {
+      "cosmetic_churn": 0,
+      "key": "retryfailednetworkcallsfivetimeswithjitteredbackoff",
+      "opening": false,
+      "ref": "041eac73cff40323bf50afeb5c2e6e6e9fa08d21",
+      "restoration": false,
+      "start_idx": 1,
+      "start_ts": "2026-01-12T12:00:00Z",
+      "value": "Retry failed network calls five times with jittered backoff"
+     },
+     {
+      "cosmetic_churn": 0,
+      "key": "retryfailednetworkcallstwicethensurfacetheerror",
+      "opening": false,
+      "ref": "68d07756464694f26535747016615a37c1e82889",
+      "restoration": false,
+      "start_idx": 4,
+      "start_ts": "2026-02-02T12:00:00Z",
+      "value": "Retry failed network calls twice, then surface the error"
+     }
+    ]
+   },
+   "norm_key": "repo",
+   "restorations": {}
+  }
+ },
+ "schema": "crux-timelines/v0"
+}

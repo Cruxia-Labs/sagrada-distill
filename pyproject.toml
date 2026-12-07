@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sagrada-distill"
+version = "0.2.0"
+description = "Turn your repo's git history into an exact, byte-stable record — catch dead values that came back — then distill a small mind that holds that history in weights, graded against honest floors with replayable receipts."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Mars Ausili", email = "mars@cruxia.ai" }]
+keywords = ["git", "history", "zombie", "dependencies", "lockfiles", "receipts", "distill", "agents"]
+dependencies = ["typer>=0.9", "cryptography>=41"]
+
+[project.optional-dependencies]
+mind = ["torch>=2.1"]
+witness = []
+
+[project.urls]
+Homepage = "https://github.com/Cruxia-Labs/sagrada-distill"
+
+[project.scripts]
+sagrada-distill = "sagrada_distill.cli:run"
+
+[tool.setuptools]
+packages = ["sagrada_distill"]
+
+[tool.setuptools.package-data]
+sagrada_distill = ["er1_verify.mjs", "golden_vectors.json"]

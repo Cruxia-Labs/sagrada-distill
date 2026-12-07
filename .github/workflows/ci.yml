@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install (base — no torch)
+        run: pip install -e . pytest
+      - name: Scrub gate
+        run: python scripts/scrub_gate.py
+      - name: Tests — includes the golden .crux byte-vector and the cross-language receipt verify (mind tests skip)
+        run: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q
+
+  mind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install (with the mind extra, CPU wheels)
+        run: |
+          pip install -e . pytest
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Full suite (distill/grade included)
+        run: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q

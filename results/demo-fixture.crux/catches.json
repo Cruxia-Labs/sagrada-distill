@@ -1,0 +1,89 @@
+{
+ "counts": {
+  "catches": 5,
+  "dead": 4,
+  "restorations": 0,
+  "zombies": 1
+ },
+ "dead": [
+  {
+   "came_back": false,
+   "current": null,
+   "entity": "AGENTS.md",
+   "field": "code_review",
+   "key": "requestareviewcommentoneverypullrequestbeforemerging",
+   "retracted": {
+    "idx": 1,
+    "ref": "9cef629aaa9ea0ba72bd528dc55a3d58a3e02ff0",
+    "ts": "2026-01-19T12:00:00Z"
+   },
+   "superseded_by": null,
+   "value": "Request a review comment on every pull request before merging"
+  },
+  {
+   "came_back": false,
+   "current": "Keep commit subjects imperative and under fifty characters",
+   "entity": "CLAUDE.md",
+   "field": "commit_style",
+   "key": "writecommitsubjectsintheimperativemoodunder72chars",
+   "retracted": {
+    "idx": 4,
+    "ref": "68d07756464694f26535747016615a37c1e82889",
+    "ts": "2026-02-02T12:00:00Z"
+   },
+   "superseded_by": null,
+   "value": "Write commit subjects in the imperative mood under 72 chars"
+  },
+  {
+   "came_back": false,
+   "current": "Retry failed network calls twice, then surface the error",
+   "entity": "CLAUDE.md",
+   "field": "retry_policy",
+   "key": "retryfailednetworkcallsfivetimeswithjitteredbackoff",
+   "retracted": {
+    "idx": 4,
+    "ref": "68d07756464694f26535747016615a37c1e82889",
+    "ts": "2026-02-02T12:00:00Z"
+   },
+   "superseded_by": "Retry failed network calls twice, then surface the error",
+   "value": "Retry failed network calls five times with jittered backoff"
+  },
+  {
+   "came_back": false,
+   "current": "Retry failed network calls twice, then surface the error",
+   "entity": "CLAUDE.md",
+   "field": "retry_policy",
+   "key": "retryfailednetworkcallsthreetimeswithexponentialbackoff",
+   "retracted": {
+    "idx": 1,
+    "ref": "041eac73cff40323bf50afeb5c2e6e6e9fa08d21",
+    "ts": "2026-01-12T12:00:00Z"
+   },
+   "superseded_by": "Retry failed network calls five times with jittered backoff",
+   "value": "Retry failed network calls three times with exponential backoff"
+  }
+ ],
+ "restorations": [],
+ "schema": "crux-catches/v0",
+ "zombies": [
+  {
+   "dead_again": false,
+   "entity": "CLAUDE.md",
+   "field": "deploy_target",
+   "key": "deployonlytothestagingenvironmentuntilreleaseweek",
+   "n_revivals": 1,
+   "restored": {
+    "idx": 3,
+    "ref": "d8e9cfa94caef52f9505c0ee8ded35063881b4b5",
+    "ts": "2026-01-26T12:00:00Z"
+   },
+   "retracted": {
+    "idx": 2,
+    "ref": "9cef629aaa9ea0ba72bd528dc55a3d58a3e02ff0",
+    "ts": "2026-01-19T12:00:00Z"
+   },
+   "superseded_by": null,
+   "value": "Deploy only to the staging environment until release week"
+  }
+ ]
+}
