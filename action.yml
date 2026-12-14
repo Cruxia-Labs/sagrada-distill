@@ -1,0 +1,77 @@
+name: "Sagrada Distill — Git History to .crux Record"
+description: "Compile your repository's git history of lockfiles, configs, and agent rules into a byte-stable .crux catch ledger and signed ER1 receipt (zero telemetry)."
+author: "Cruxia-Labs"
+branding:
+  icon: "archive"
+  color: "red"
+
+inputs:
+  path:
+    description: "Repository directory to transform (requires fetch-depth: 0)."
+    required: false
+    default: "."
+  archive-name:
+    description: "Output .tar.gz filename for the compiled .crux record."
+    required: false
+    default: "repo-record.crux.tar.gz"
+  attach-to-release:
+    description: "Upload the .crux.tar.gz archive as a GitHub Release asset when triggered on release."
+    required: false
+    default: "true"
+
+outputs:
+  archive-path:
+    description: "Path to the byte-stable .crux.tar.gz archive."
+    value: ${{ steps.distill.outputs.archive_path }}
+  archive-sha256:
+    description: "SHA-256 digest of the compiled .crux.tar.gz archive."
+    value: ${{ steps.distill.outputs.archive_sha256 }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install Pinned Sagrada Distill (No Unpinned Live-PyPI Substitution)
+      shell: bash
+      run: pip install "$GITHUB_ACTION_PATH"
+
+    - name: Transform Git History Into Byte-Stable .crux Record
+      id: distill
+      shell: bash
+      env:
+        TARGET_PATH: ${{ inputs.path }}
+        ARCHIVE_NAME: ${{ inputs.archive-name }}
+      run: |
+        set -euo pipefail
+        OUT_CRUX="$RUNNER_TEMP/repo-record.crux"
+        ARCHIVE_PATH="$RUNNER_TEMP/$ARCHIVE_NAME"
+        sagrada-distill transform --out "$OUT_CRUX" -- "$TARGET_PATH" | tee "$RUNNER_TEMP/distill.log"
+        tar -czf "$ARCHIVE_PATH" -C "$RUNNER_TEMP" repo-record.crux
+        SHA=$(python3 -c "import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest())" "$ARCHIVE_PATH")
+        echo "archive_path=$ARCHIVE_PATH" >> "$GITHUB_OUTPUT"
+        echo "archive_sha256=$SHA" >> "$GITHUB_OUTPUT"
+        {
+          echo "### Sagrada Distill — Byte-Stable \`.crux\` Record (\`$ARCHIVE_NAME\`)"
+          echo "- **SHA-256:** \`$SHA\`"
+          echo '```text'
+          tail -n 30 "$RUNNER_TEMP/distill.log"
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Upload .crux Record Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: sagrada-distill-crux-record
+        path: ${{ steps.distill.outputs.archive_path }}
+
+    - name: Attach .crux Archive to GitHub Release
+      if: ${{ inputs.attach-to-release == 'true' && github.event_name == 'release' }}
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        ARC_PATH: ${{ steps.distill.outputs.archive_path }}
+      run: gh release upload "${{ github.event.release.tag_name }}" "$ARC_PATH" --clobber

@@ -2,7 +2,7 @@
 
 ## 1. Accuracy head-to-head vs context-window LLMs and deterministic floors (`exp-p2.crux`)
 
-The report-card comparison promised in `docs/HONESTY.md` has been measured under a pre-registered, RFC-3161-timestamped protocol (`preregistration_sha256: 8e3cf92968839ad1b340b1665775183ccd6b5d6e4f5341cdcf175287f99ed2b4`, `2026-12-07T05:48:05Z`, `VERIFIED_TSA`) across a 20-episode non-monotonic revision & instrument-retraction history (`120` held-out graded questions across 4 cells, `30` per cell), executed inside `block_network=True` NVIDIA L4 sandboxes (`do_sample=False`, greedy decoding):
+The report-card comparison promised in `docs/HONESTY.md` has been measured under a pre-registered, RFC-3161-timestamped protocol (`protocol_commitment_sha256: 8e3cf92968839ad1b340b1665775183ccd6b5d6e4f5341cdcf175287f99ed2b4`, `2026-12-07T05:48:05Z`, `VERIFIED_TSA`) across a 20-episode non-monotonic revision & instrument-retraction history (`120` held-out graded questions across 4 cells, `30` per cell), executed inside `block_network=True` NVIDIA L4 sandboxes (`do_sample=False`, greedy decoding):
 
 - **Models & pinned revisions (`mouths/`):**
   - `Qwen/Qwen2.5-7B-Instruct` (`revision: a09a35458c702b33eeacc393d103063234e8bc28`, BF16)
@@ -26,7 +26,7 @@ The report-card comparison promised in `docs/HONESTY.md` has been measured under
 
 ## 2. Hybrid Deterministic/Neural Query Routing (`1sesh ask` / `exp-p2b-router.crux`, `N=160` Queries Across 5 Cells)
 
-Section 1 revealed a crisp division of strengths: `Floor-OrderClosure` wins pure interval/timestamp lookups (`CELL_2`: `100.00%` in `4 ms`, `0` tokens), whereas neural `.crux` readers (`mouths/`) win multi-row packet synthesis and natural-language queries. To test the unified **`CruxHybridRouter` (`1sesh ask`)** without overfitting to backticked entity keys, we pre-registered (`preregistration_sha256: b9c834f093b9c021577e37faeb58fbdf3495d51609b262343f475687e34738e2`, DigiCert RFC-3161 TSA `2026-12-07T07:47:07Z`, `VERIFIED_TSA`) a `160`-query, 5-cell benchmark adding **`CELL_5_PARAPHRASED_AND_MULTI_ENTITY` (`40` adversarial queries**: `15` unbackticked concept paraphrases with zero `ns:name` keys, `15` multi-entity joint conjunctions, and `10` two-episode drift comparisons):
+Section 1 revealed a crisp division of strengths: `Floor-OrderClosure` wins pure interval/timestamp lookups (`CELL_2`: `100.00%` in `4 ms`, `0` tokens), whereas neural `.crux` readers (`mouths/`) win multi-row packet synthesis and natural-language queries. To test the unified **`CruxHybridRouter` (`1sesh ask`)** without overfitting to backticked entity keys, we pre-registered (`protocol_commitment_sha256: b9c834f093b9c021577e37faeb58fbdf3495d51609b262343f475687e34738e2`, DigiCert RFC-3161 TSA `2026-12-07T07:47:07Z`, `VERIFIED_TSA`) a `160`-query, 5-cell benchmark adding **`CELL_5_PARAPHRASED_AND_MULTI_ENTITY` (`40` adversarial queries**: `15` unbackticked concept paraphrases with zero `ns:name` keys, `15` multi-entity joint conjunctions, and `10` two-episode drift comparisons):
 
 | Reader / Router (`N=160`) | Overall Acc. `[95% CI]` | `CELL_1` Direct (`30`) | `CELL_2` Timeline (`30`) | `CELL_3` Zombie (`30`) | `CELL_4` Synthesis (`30`) | `CELL_5` Paraphrase & Multi-Entity (`40`) | $\Delta$ vs `Floor-OrderClosure` | Prompt Tokens (`Savings`) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|

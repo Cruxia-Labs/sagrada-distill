@@ -1,5 +1,10 @@
 # Sagrada Distill
 
+[![PyPI](https://img.shields.io/badge/PyPI-sagrada--distill_0.2.0-EB0F10?style=flat-square)](https://pypi.org/project/sagrada-distill/)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-111111?style=flat-square)](LICENSE)
+[![Format: .crux v2](https://img.shields.io/badge/Format-.crux_v2-111111?style=flat-square)](https://cruxfile.org/)
+[![Telemetry: Zero](https://img.shields.io/badge/Telemetry-Zero_Egress-111111?style=flat-square)](#the-honesty-section)
+
 **Turn your repo's git history into a record that answers questions a snapshot can't — then distill a small mind that holds that history in weights.**
 
 Your repo's history is full of quiet reversals: a dependency pinned back to a version you already retired, a config value that came back after you removed it, an agent rule you retracted that crept back in. A snapshot can't see any of that — it only exists *across* versions. Sagrada Distill reads the history, writes it down exactly, and catches what died and came back.
@@ -106,6 +111,21 @@ sagrada-distill grade your-repo.crux --verify   # offline replay, no training
 
 Python 3.11+. Base dependencies: `typer`, `cryptography`. Runs fully offline except `--witness`.
 
+## GitHub Action
+
+Compile a byte-stable `.crux.tar.gz` history record in CI (and optionally attach it to GitHub Releases):
+
+```yaml
+- uses: actions/checkout@v4
+  with:
+    fetch-depth: 0
+- uses: Cruxia-Labs/sagrada-distill@main
+```
+
 ## License
 
 Apache-2.0.
+
+---
+
+**Cruxia-Labs Ecosystem:** [`cruxia`](https://github.com/Cruxia-Labs/cruxia) · [`onesesh`](https://github.com/Cruxia-Labs/onesesh) · [`collexiv-capsules`](https://github.com/Cruxia-Labs/collexiv-capsules) · [`er1-spec`](https://github.com/Cruxia-Labs/er1-spec) · [`sagrada-linter`](https://github.com/Cruxia-Labs/sagrada-linter) · [`sagrada-mcp`](https://github.com/Cruxia-Labs/sagrada-mcp) · [`campanile`](https://github.com/Cruxia-Labs/campanile) · [`buto`](https://github.com/Cruxia-Labs/buto)
