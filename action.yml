@@ -1,5 +1,5 @@
 name: "Sagrada Distill — Git History to .crux Record"
-description: "Compile your repository's git history of lockfiles, configs, and agent rules into a byte-stable .crux catch ledger and signed ER1 receipt (zero telemetry)."
+description: "Compile git history of lockfiles, configs, and agent rules into a byte-stable .crux ledger and signed ER1 receipt."
 author: "Cruxia-Labs"
 branding:
   icon: "archive"
