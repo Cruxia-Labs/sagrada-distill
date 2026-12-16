@@ -5,7 +5,7 @@
 [![Format: .crux v2](https://img.shields.io/badge/Format-.crux_v2-111111?style=flat-square)](https://cruxfile.org/)
 [![Telemetry: Zero](https://img.shields.io/badge/Telemetry-Zero_Egress-111111?style=flat-square)](#the-honesty-section)
 
-**Turn your repo's git history into a record that answers questions a snapshot can't — then distill a small mind that holds that history in weights.**
+**Compile a repo's git history into a queryable record of what changed, died, and came back.**
 
 Your repo's history is full of quiet reversals: a dependency pinned back to a version you already retired, a config value that came back after you removed it, an agent rule you retracted that crept back in. A snapshot can't see any of that — it only exists *across* versions. Sagrada Distill reads the history, writes it down exactly, and catches what died and came back.
 
